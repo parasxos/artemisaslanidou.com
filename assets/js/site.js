@@ -1,0 +1,203 @@
+/*
+  Artemis Aslanidou Esthétique: behaviour.
+  Plain JavaScript, no libraries, no tracking, no cookies. The only storage is the language choice in localStorage.
+  1. Language: English or French, chosen from ?lang=, then localStorage, then navigator.language
+  2. Mobile drawer and submenu
+  3. Scroll reveal that reproduces AOS (offset 120px, ease, once), driven by an IntersectionObserver
+  4. Small touches: today's row in the hours table, the year
+*/
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  var KEY = "artemis-lang";
+  var NB = " ";
+  var FR = (window.ARTEMIS_I18N && window.ARTEMIS_I18N.fr) || {};
+  var originals = new WeakMap();
+
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+  function saved(el) {
+    var o = originals.get(el);
+    if (!o) { o = {}; originals.set(el, o); }
+    return o;
+  }
+  function fr(key) {
+    var v = FR[key];
+    return typeof v === "string" ? v.replace(/~/g, NB) : undefined;
+  }
+
+  /* ---------- 1. Language ---------- */
+  function amount(n, lang) { return lang === "fr" ? n + NB + "€" : "€" + n; }
+  function minutes(range, lang) {
+    var parts = range.split("-");
+    return (parts.length > 1 ? parts[0] + (lang === "fr" ? " à " : " to ") + parts[1] : parts[0]) + " min";
+  }
+  function clock(range, lang) {
+    var p = range.split("-");
+    if (lang === "fr") { return p[0].replace(":", "h") + " à " + p[1].replace(":", "h"); }
+    return p[0] + " to " + p[1];
+  }
+
+  function applyLang(lang) {
+    root.lang = lang;
+
+    $$("[data-i18n]").forEach(function (el) {
+      var o = saved(el);
+      if (o.text === undefined) { o.text = el.textContent; }
+      var v = lang === "fr" ? fr(el.getAttribute("data-i18n")) : undefined;
+      el.textContent = v !== undefined ? v : o.text;
+    });
+    $$("[data-i18n-html]").forEach(function (el) {
+      var o = saved(el);
+      if (o.html === undefined) { o.html = el.innerHTML; }
+      var v = lang === "fr" ? fr(el.getAttribute("data-i18n-html")) : undefined;
+      el.innerHTML = v !== undefined ? v : o.html;
+    });
+    $$("[data-i18n-attr]").forEach(function (el) {
+      var o = saved(el);
+      o.attrs = o.attrs || {};
+      el.getAttribute("data-i18n-attr").split("|").forEach(function (pair) {
+        var i = pair.indexOf(":");
+        var attr = pair.slice(0, i), key = pair.slice(i + 1);
+        if (o.attrs[attr] === undefined) { o.attrs[attr] = el.getAttribute(attr); }
+        var v = lang === "fr" ? fr(key) : undefined;
+        el.setAttribute(attr, v !== undefined ? v : o.attrs[attr]);
+      });
+    });
+    $$("[data-amount]").forEach(function (el) { el.textContent = amount(el.getAttribute("data-amount"), lang); });
+    $$("[data-min]").forEach(function (el) { el.textContent = minutes(el.getAttribute("data-min"), lang); });
+    $$("[data-range]").forEach(function (el) { el.textContent = clock(el.getAttribute("data-range"), lang); });
+    $$("[data-only]").forEach(function (el) { el.hidden = el.getAttribute("data-only") !== lang; });
+    $$("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+  }
+
+  function remember(lang) {
+    try { localStorage.setItem(KEY, lang); } catch (e) { /* private mode: the choice just is not kept */ }
+  }
+
+  var startLang = root.lang === "fr" ? "fr" : "en";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q === "fr" || q === "en") { remember(q); }
+  } catch (e) { /* no URLSearchParams */ }
+
+  applyLang(startLang);
+  root.classList.remove("i18n-wait");
+
+  $$("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lang = b.getAttribute("data-lang");
+      applyLang(lang);
+      remember(lang);
+    });
+  });
+
+  /* ---------- 2. Drawer and submenu ---------- */
+  var toggle = $("#nav-toggle"), nav = $("#main-nav"), overlay = $("#drawer-overlay"), closeBtn = $("#drawer-close");
+  var narrow = window.matchMedia("(max-width: 921px)");
+
+  function isOpen() { return nav && nav.classList.contains("is-open"); }
+  function openDrawer() {
+    nav.classList.add("is-open");
+    overlay.classList.add("is-open");
+    toggle.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+  function closeDrawer(returnFocus) {
+    nav.classList.remove("is-open");
+    overlay.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    if (returnFocus) { toggle.focus(); }
+  }
+  function focusables() {
+    return $$("a[href], button:not([disabled])", nav).filter(function (el) {
+      return el.offsetParent !== null || el === document.activeElement;
+    });
+  }
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () { if (isOpen()) { closeDrawer(true); } else { openDrawer(); } });
+    closeBtn.addEventListener("click", function () { closeDrawer(true); });
+    overlay.addEventListener("click", function () { closeDrawer(false); });
+    nav.addEventListener("click", function (e) {
+      var a = e.target.closest("a");
+      if (a && isOpen()) { closeDrawer(false); }
+    });
+    nav.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab" || !isOpen()) { return; }
+      var f = focusables();
+      if (!f.length) { return; }
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    var onChange = function () { if (!narrow.matches && isOpen()) { closeDrawer(false); } };
+    if (narrow.addEventListener) { narrow.addEventListener("change", onChange); } else if (narrow.addListener) { narrow.addListener(onChange); }
+  }
+
+  $$(".submenu-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      btn.setAttribute("aria-expanded", String(btn.getAttribute("aria-expanded") !== "true"));
+    });
+  });
+  $$(".has-submenu").forEach(function (li) {
+    var clear = function () { li.classList.remove("is-dismissed"); };
+    li.addEventListener("mouseleave", clear);
+    li.addEventListener("focusout", function (e) { if (!li.contains(e.relatedTarget)) { clear(); } });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") { return; }
+    if (isOpen()) { closeDrawer(true); return; }
+    $$(".has-submenu").forEach(function (li) {
+      var btn = $(".submenu-toggle", li);
+      var wasOpen = btn.getAttribute("aria-expanded") === "true" || li.matches(":hover") || li.contains(document.activeElement);
+      btn.setAttribute("aria-expanded", "false");
+      if (wasOpen) {
+        li.classList.add("is-dismissed");
+        if (li.contains(document.activeElement)) { btn.focus(); }
+      }
+    });
+  });
+  document.addEventListener("click", function (e) {
+    $$(".has-submenu").forEach(function (li) {
+      if (!li.contains(e.target)) { $(".submenu-toggle", li).setAttribute("aria-expanded", "false"); }
+    });
+  });
+
+  /* ---------- 3. Scroll reveal (AOS behaviour) ---------- */
+  var targets = $$("[data-aos]");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (targets.length) {
+    if (reduce || !("IntersectionObserver" in window)) {
+      targets.forEach(function (el) { el.classList.add("aos-animate"); });
+    } else {
+      targets.forEach(function (el) {
+        el.style.setProperty("--aos-delay", (el.getAttribute("data-aos-delay") || 0) + "ms");
+        el.style.setProperty("--aos-duration", (el.getAttribute("data-aos-duration") || 500) + "ms");
+      });
+      root.classList.add("aos-on");
+      // AOS fires when an element's top is 120px inside the bottom of the viewport, once.
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var passed = en.rootBounds && en.boundingClientRect.top < en.rootBounds.top;
+          if (en.isIntersecting || passed) {
+            en.target.classList.add("aos-animate");
+            io.unobserve(en.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -120px 0px", threshold: 0 });
+      targets.forEach(function (el) { io.observe(el); });
+    }
+  }
+
+  /* ---------- 4. Small touches ---------- */
+  try {
+    var weekday = new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "Europe/Brussels" }).format(new Date()).toLowerCase();
+    var row = $('.hours tr[data-day="' + weekday + '"]');
+    if (row) { row.classList.add("is-today"); row.setAttribute("aria-current", "date"); }
+  } catch (e) { /* Intl timezone not available */ }
+  $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+})();
