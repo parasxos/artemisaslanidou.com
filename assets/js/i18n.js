@@ -146,6 +146,15 @@ window.ARTEMIS_I18N = {
     "foot.alt": "L’entrée du numéro 89, avenue de Cortenbergh, avec l’enseigne Artemis dans la vitrine",
     "foot.copy": "Artemis Aslanidou Esthétique. Tous droits réservés.",
     "foot.top": "Retour en haut",
+    "foot.privacy": "Confidentialité",
+    "foot.legal": "Artemisia Aslanidou · Artemis Aslanidou Esthétique · Avenue de Cortenbergh 89, 1000 Bruxelles · Numéro d’entreprise et de TVA BE~0720.805.614",
+
+    "privacy.title": "Confidentialité",
+    "privacy.p1": "Ce site ne dépose aucun cookie et n’utilise ni suivi ni statistiques. Votre choix de langue est conservé uniquement sur votre appareil.",
+    "privacy.p2": "Les réservations en ligne sont gérées par Treatwell selon sa propre politique de confidentialité.",
+    "privacy.link": "Lire la politique de confidentialité de Treatwell",
+    "privacy.url": "https://www.treatwell.be/fr/info/privacy-policy/",
+    "privacy.p3": "Pour toute question, écrivez à",
 
     "t.banner": "La cabine de soin, avec une table de massage et un fauteuil rose poudré",
     "t.title": "Soins et tarifs",
