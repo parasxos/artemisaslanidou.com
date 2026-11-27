@@ -666,6 +666,7 @@ address {
 .portrait--tall {
   aspect-ratio: 670 / 893;
   max-width: none;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.09);
 }
 
 /* Full-bleed band with the stacked buttons */

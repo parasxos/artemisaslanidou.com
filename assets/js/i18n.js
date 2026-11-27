@@ -77,7 +77,7 @@ window.ARTEMIS_I18N = {
     "sig.all": "Voir tous les soins",
     "sig.book": "Réserver votre soin en ligne",
 
-    "about.alt": "La cabine de soin, avec une table de massage, un miroir rond et une fenêtre donnant sur un mur de briques",
+    "about.alt": "Artemis Aslanidou, esthéticienne, dans son institut",
     "about.label": "À propos d’Artemis",
     "about.p": "Artemis est esthéticienne diplômée et spécialiste du visage et de la santé de la peau. Elle est spécialisée dans les soins du visage personnalisés et non invasifs et dans l’épilation avancée, y compris au laser. Elle parle anglais, français et grec.",
     "about.quote": "Associer des technologies de pointe à des soins de haute qualité, pour des résultats qui améliorent la santé de la peau, l’éclat et la confiance en soi.",
