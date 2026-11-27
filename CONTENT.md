@@ -40,6 +40,7 @@ Do not invent facts, years, prices, awards or quotes beyond this file.
 - Products she works with: Phytomer (French marine skincare).
 - Retinopur 30% by Vie Collection (45 min, 100) is discontinued: Artemis asked on 27 Nov 2026 to remove it everywhere. Never list it again.
 - Hydra Original Bio by Phytomer (50 min, 95) is discontinued too, same request on 27 Nov 2026. Never list it again.
+- Citadine anti-pollution skin freshness by Phytomer (50 min, 95) is discontinued too, 27 Nov 2026. Never list it again.
 
 ## Client words (public Treatwell reviews, first names as published)
 - Sara: "Always caring a lot for her clients... she adapts whatever the treatment to you, it is a 100% personalised treatment."
@@ -49,7 +50,6 @@ Do not invent facts, years, prices, awards or quotes beyond this file.
 ## Treatment menu (EUR, as listed; "from" = vanaf/à partir de)
 ### Facials (Soin du visage)
 - Cleansing facial (Soin du visage nettoyant), 70–75 min: from 79
-- "Citadine" anti-pollution skin freshness, by Phytomer, 50 min: 95
 - "Intention Jeunesse" by Phytomer, 50 min: 95
 - "Perfect Regard" eye contour by Phytomer, 30 min: 45
 - "Douceur Marine" by Phytomer, 50 min: 95

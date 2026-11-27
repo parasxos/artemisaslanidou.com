@@ -168,7 +168,6 @@ window.ARTEMIS_I18N = {
     "chip.more": "Fil, électrolyse et plus",
 
     "m.cleansing": "Soin du visage nettoyant",
-    "m.citadine.meta": "Fraîcheur de peau anti-pollution, par Phytomer",
     "m.eye.meta": "Contour des yeux, par Phytomer",
     "m.diamond": "Microdermabrasion diamant",
     "m.needling": "Mésothérapie par microneedling",
