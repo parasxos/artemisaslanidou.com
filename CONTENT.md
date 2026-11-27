@@ -37,7 +37,8 @@ Do not invent facts, years, prices, awards or quotes beyond this file.
   for exceptional results that enhance skin health, radiance, and confidence."
 - Treatwell: a charming institute in the European Quarter; Artemis welcomes every client personally, listens,
   advises the treatment that suits them: facials, eye beauty, massage, waxing.
-- Products she works with: Phytomer (French marine skincare), Vie Collection (Retinopur 30%).
+- Products she works with: Phytomer (French marine skincare).
+- Retinopur 30% by Vie Collection (45 min, 100) is discontinued: Artemis asked on 27 Nov 2026 to remove it everywhere. Never list it again.
 
 ## Client words (public Treatwell reviews, first names as published)
 - Sara: "Always caring a lot for her clients... she adapts whatever the treatment to you, it is a 100% personalised treatment."
@@ -53,7 +54,6 @@ Do not invent facts, years, prices, awards or quotes beyond this file.
 - "Douceur Marine" by Phytomer, 50 min: 95
 - "Hydra Original Bio" by Phytomer, 50 min: 95
 - "Oligoforce Lumière" by Phytomer, 50 min: 95
-- "Retinopur 30%" by Vie Collection, 45 min: 100
 ### High-tech facials (Soin du visage haute technologie)
 - Diamond microdermabrasion, 50 min: 85
 - Microneedling mesotherapy, 60 min: 110

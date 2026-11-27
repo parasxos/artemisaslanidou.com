@@ -15,7 +15,6 @@ window.ARTEMIS_I18N = {
     "ui.booknow": "Réserver",
     "ui.closed": "Fermé",
     "ui.byphy": "Par Phytomer",
-    "ui.byvie": "Par Vie Collection",
 
     "aria.fb": "Facebook, s’ouvre dans un nouvel onglet",
     "aria.ig": "Instagram, s’ouvre dans un nouvel onglet",
@@ -112,7 +111,6 @@ window.ARTEMIS_I18N = {
 
     "works.title": "Les soins avec lesquels elle travaille",
     "works.1": "Soins marins français",
-    "works.2": "Retinopur 30~%",
     "works.cta": "Voir les soins du visage",
 
     "rev.title": "Avis clients",
@@ -172,7 +170,6 @@ window.ARTEMIS_I18N = {
     "m.cleansing": "Soin du visage nettoyant",
     "m.citadine.meta": "Fraîcheur de peau anti-pollution, par Phytomer",
     "m.eye.meta": "Contour des yeux, par Phytomer",
-    "m.retinopur": "Retinopur 30~%",
     "m.diamond": "Microdermabrasion diamant",
     "m.needling": "Mésothérapie par microneedling",
     "m.rf": "Radiofréquence du visage",
