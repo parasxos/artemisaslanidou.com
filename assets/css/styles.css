@@ -1345,6 +1345,12 @@ address {
   white-space: nowrap;
   font: 700 22px/31px var(--font-body);
 }
+.menu-item__was {
+  color: #6f6668;
+  font-weight: 400;
+  font-size: 17px;
+  text-decoration: line-through;
+}
 .menu-item__price .from {
   font: 400 13px/16px var(--font-body);
   letter-spacing: 2px;

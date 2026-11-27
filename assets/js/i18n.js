@@ -12,6 +12,7 @@ window.ARTEMIS_I18N = {
     "ui.skip": "Aller au contenu",
     "ui.newtab": ", s’ouvre dans un nouvel onglet",
     "ui.from": "à partir de",
+    "ui.was": "prix normal ",
     "ui.booknow": "Réserver",
     "ui.closed": "Fermé",
     "ui.byphy": "Par Phytomer",
@@ -170,6 +171,7 @@ window.ARTEMIS_I18N = {
     "m.cleansing": "Soin du visage nettoyant",
     "m.eye.meta": "Contour des yeux, par Phytomer",
     "m.diamond": "Microdermabrasion diamant",
+    "m.renaissance.meta": "Radiofréquence + mésothérapie microneedling",
     "m.needling": "Mésothérapie par microneedling",
     "m.rf": "Radiofréquence du visage",
 

@@ -61,6 +61,7 @@ Do not invent facts, years, prices, awards or quotes beyond this file.
 - "Perfect Skin Combo", 90 min: 165
 - "Flashing Star", 65 min: 140
 - "Luxurious Glow", 90 min: 170
+- "Renaissance": facial radiofrequency + microneedling mesotherapy in one session, 70 min: 150, instead of 200 booked separately (90 + 110). New on 27 Nov 2026 from Artemis's voice memo; name approved by Paris, 1 h 10 total per Paris.
 ### Laser hair removal, women
 - Bikini 20 min: from 45 · Armpits 20 min: 60 · Legs 40–60 min: from 120 · Arms 25–60 min: from 60 · Belly 15–30 min: from 30
 - Breast area 20 min: 30 · Buttocks 30 min: from 30 · Upper lip 15 min: 30 · Sideburns 25 min: 40 · Chin 15 min: 30
