@@ -1109,6 +1109,11 @@ address {
   width: 66px;
   height: 60px;
 }
+.footer-logo__img {
+  display: block;
+  width: auto;
+  height: 80px;
+}
 .footer-logo__text {
   display: flex;
   flex-direction: column;
