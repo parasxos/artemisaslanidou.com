@@ -1314,6 +1314,23 @@ html.aos-on [data-aos].aos-animate {
   }
 }
 
+/* First screen: the reference's hero overflows 87px into the first section's 120px padding, so under the hero
+   the framed photo starts 60px down and the heading 43px down, inside the scroll-reveal zone (visible on load). */
+@media (min-width: 922px) {
+  .hero + .section {
+    padding-top: 33px;
+  }
+  .hero + .section .split {
+    align-items: start;
+  }
+  .hero + .section .split__media {
+    margin-top: 27px;
+  }
+  .hero + .section .split__text {
+    padding-top: 10px;
+  }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1100px) {
   .stats {
@@ -1704,14 +1721,13 @@ html.aos-on [data-aos].aos-animate {
     width: 100%;
   }
   .hero {
-    min-height: 640px;
-    align-items: flex-end;
+    min-height: 1050px;
   }
   .hero__band {
-    margin: 0;
+    margin: 425px 0 60px;
     padding: 40px 20px 48px;
     gap: 22px;
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.62) 40%, rgba(255, 255, 255, 0.7) 100%);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.64) 18%, rgba(255, 255, 255, 0.7) 82%, rgba(255, 255, 255, 0.2) 100%);
   }
   .hero__actions {
     flex-direction: column;

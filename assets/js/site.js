@@ -172,26 +172,59 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (targets.length) {
     if (reduce || !("IntersectionObserver" in window)) {
+      root.classList.remove("aos-on");
       targets.forEach(function (el) { el.classList.add("aos-animate"); });
     } else {
+      var OFFSET = 120; // AOS default: an element reveals once its top is 120px inside the bottom of the viewport
+      // AOS measures positions without the starting transform, so take its effect out: fade-up starts 100px low,
+      // zoom-in starts at 0.6 scale (its box top sits 20% of its height lower).
+      var shiftOf = function (el) {
+        var type = el.getAttribute("data-aos");
+        if (type === "fade-up") { return 100; }
+        if (type === "zoom-in") { return Math.round(el.offsetHeight * 0.2); }
+        return 0;
+      };
       targets.forEach(function (el) {
         el.style.setProperty("--aos-delay", (el.getAttribute("data-aos-delay") || 0) + "ms");
         el.style.setProperty("--aos-duration", (el.getAttribute("data-aos-duration") || 500) + "ms");
       });
-      root.classList.add("aos-on");
-      // AOS fires when an element's top is 120px inside the bottom of the viewport, once.
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          var passed = en.rootBounds && en.boundingClientRect.top < en.rootBounds.top;
-          if (en.isIntersecting || passed) {
-            en.target.classList.add("aos-animate");
-            io.unobserve(en.target);
-          }
+      root.classList.add("aos-on"); // already set by the inline script in the head, so nothing flashes before this runs
+      void root.offsetWidth;        // make the hidden state the starting point of every transition
+      var observers = {};
+      var observerFor = function (margin) {
+        if (!observers[margin]) {
+          observers[margin] = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              var passed = en.rootBounds && en.boundingClientRect.top < en.rootBounds.top;
+              if (en.isIntersecting || passed) {
+                en.target.classList.add("aos-animate");
+                observers[margin].unobserve(en.target);
+              }
+            });
+          }, { rootMargin: margin, threshold: 0 });
+        }
+        return observers[margin];
+      };
+      // Init pass, as AOS does: whatever is already inside the trigger zone animates in at once, no scroll needed.
+      // The class goes on after two frames so the hidden state has been drawn and the transition really runs.
+      var line = window.innerHeight - OFFSET;
+      var inView = [];
+      targets.forEach(function (el) {
+        var shift = shiftOf(el);
+        if (el.getBoundingClientRect().top - shift < line) {
+          inView.push(el);
+        } else {
+          observerFor("0px 0px " + (shift - OFFSET) + "px 0px").observe(el);
+        }
+      });
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          inView.forEach(function (el) { el.classList.add("aos-animate"); });
         });
-      }, { rootMargin: "0px 0px -120px 0px", threshold: 0 });
-      targets.forEach(function (el) { io.observe(el); });
+      });
     }
   }
+  window.__aosReady = true;
 
   /* ---------- 4. Small touches ---------- */
   try {
