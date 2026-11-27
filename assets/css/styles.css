@@ -326,6 +326,17 @@ address {
   height: 60px;
   color: var(--white);
 }
+/* Artemis's own script logo (white, transparent PNG) in the header band */
+.logo__img {
+  display: block;
+  width: auto;
+  height: 104px;
+}
+@media (max-width: 921px) {
+  .logo__img {
+    height: 52px;
+  }
+}
 .logo__text {
   display: flex;
   flex-direction: column;
