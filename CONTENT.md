@@ -8,6 +8,7 @@ Do not invent facts, years, prices, awards or quotes beyond this file.
 - Name: Artemis Aslanidou. Trade: esthéticienne / aesthetician, "Face and skin health specialist".
 - Her current logo (Instagram, email signature): pink, script "Artemis ESTHÉTIQUE". Signature pink #F2547D.
 - Languages: English, French, Greek.
+- Established 2003 (shown as "Est. 2003" / "Depuis 2003" under the logo; per Michalis, 27 Nov 2026).
 
 ## Contact and place
 - Avenue de Cortenbergh 89, 1000 Bruxelles, European Quarter, a few steps from Schuman metro.

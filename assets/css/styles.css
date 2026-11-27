@@ -332,9 +332,32 @@ address {
   width: auto;
   height: 104px;
 }
+/* "Est. 2003": tiny spaced caps under the logo, echoing its ESTHÉTIQUE line */
+.logo__est {
+  display: block;
+  margin-top: 5px;
+  padding-left: 0.38em;
+  font: 400 9px/1 var(--font-body);
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(254, 254, 254, 0.85);
+  white-space: nowrap;
+  /* centre it under ESTHÉTIQUE, which sits 6.1% of the logo width left of the image centre */
+  transform: translateX(-17px);
+}
 @media (max-width: 921px) {
   .logo__img {
     height: 52px;
+  }
+  .logo:has(.logo__img) {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .logo__est {
+    margin-top: 3px;
+    font-size: 7.5px;
+    transform: translateX(-8.5px);
   }
 }
 .logo__text {

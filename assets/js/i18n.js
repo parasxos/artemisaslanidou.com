@@ -30,6 +30,7 @@ window.ARTEMIS_I18N = {
     "aria.quick": "Actions rapides",
 
     "head.loc": "Bruxelles, BE",
+    "logo.est": "Depuis 2003",
     "nav.institute": "L’institut",
     "nav.treatments": "Soins",
     "nav.about": "À propos",
