@@ -330,12 +330,12 @@ address {
 .logo__img {
   display: block;
   width: auto;
-  height: 104px;
+  height: 94px;
 }
 /* "Est. 2003": tiny spaced caps under the logo, echoing its ESTHÉTIQUE line */
 .logo__est {
   display: block;
-  margin-top: 5px;
+  margin-top: 10px;
   padding-left: 0.38em;
   font: 400 9px/1 var(--font-body);
   letter-spacing: 0.38em;
@@ -347,7 +347,7 @@ address {
 }
 @media (max-width: 921px) {
   .logo__img {
-    height: 52px;
+    height: 47px;
   }
   .logo:has(.logo__img) {
     flex-direction: column;
@@ -355,7 +355,7 @@ address {
     gap: 0;
   }
   .logo__est {
-    margin-top: 3px;
+    margin-top: 5.5px;
     font-size: 7.5px;
     transform: translateX(-8.5px);
   }
@@ -1112,7 +1112,7 @@ address {
 .footer-logo__img {
   display: block;
   width: auto;
-  height: 80px;
+  height: 72px;
 }
 .footer-logo__text {
   display: flex;
@@ -1391,6 +1391,11 @@ html.aos-on [data-aos].aos-animate {
   opacity: 1;
   transform: none;
 }
+html.aos-on [data-aos]:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
 @media (prefers-reduced-motion: reduce) {
   html.aos-on [data-aos] {
     opacity: 1;
@@ -1431,9 +1436,13 @@ html.aos-on [data-aos].aos-animate {
   :root {
     --header-h: 85px;
     --offset: 24px;
+    --bar-h: calc(60px + env(safe-area-inset-bottom, 0px));
+  }
+  html {
+    scroll-padding-bottom: var(--bar-h);
   }
   body {
-    padding-bottom: 60px;
+    padding-bottom: var(--bar-h);
   }
   .h-hero {
     font-size: clamp(40px, 7vw, 64px);
@@ -1457,9 +1466,19 @@ html.aos-on [data-aos].aos-animate {
     height: 85px;
     padding: 0 20px;
   }
-  .header-social,
-  .header-contact {
+  .header-social {
     display: none;
+  }
+  /* phone header: only the EN/FR switch stays, left of the menu button */
+  .header-contact {
+    margin-right: 50px;
+  }
+  .header-contact > a {
+    display: none;
+  }
+  .header-contact .lang-switch button {
+    min-width: 44px;
+    min-height: 44px;
   }
   .logo {
     flex-direction: row;
@@ -1748,7 +1767,7 @@ html.aos-on [data-aos].aos-animate {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: calc(60px + env(safe-area-inset-bottom, 0px));
+    height: var(--bar-h);
     padding: 0 8px env(safe-area-inset-bottom, 0px);
     background: var(--rose);
     color: var(--white);
@@ -1805,11 +1824,14 @@ html.aos-on [data-aos].aos-animate {
   .container {
     width: 100%;
   }
+  /* the hero fills the screen between the header and the bottom bar, so its three buttons show on arrival */
   .hero {
-    min-height: 1050px;
+    min-height: calc(100vh - var(--header-h) - var(--bar-h));
+    min-height: calc(100svh - var(--header-h) - var(--bar-h));
+    align-items: flex-end;
   }
   .hero__band {
-    margin: 425px 0 60px;
+    margin: 24px 0 22px;
     padding: 40px 20px 48px;
     gap: 22px;
     background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.64) 18%, rgba(255, 255, 255, 0.7) 82%, rgba(255, 255, 255, 0.2) 100%);

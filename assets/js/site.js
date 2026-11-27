@@ -90,6 +90,11 @@
       var lang = b.getAttribute("data-lang");
       applyLang(lang);
       remember(lang);
+      /* a ?lang= in the address would win again on refresh, so keep it in step with the choice */
+      try {
+        var url = new URL(location.href);
+        if (url.searchParams.has("lang")) { url.searchParams.set("lang", lang); history.replaceState(history.state, "", url); }
+      } catch (e) { /* old browser: the saved choice still applies */ }
     });
   });
 
@@ -98,11 +103,16 @@
   var narrow = window.matchMedia("(max-width: 921px)");
 
   function isOpen() { return nav && nav.classList.contains("is-open"); }
+  /* while the drawer is open, the page behind it is out of reach for keyboard and screen reader users too */
+  function setBackgroundInert(on) {
+    $$(".skip-link, .header-band, #nav-toggle, main, .site-footer, .sticky-bar").forEach(function (el) { el.inert = on; });
+  }
   function openDrawer() {
     nav.classList.add("is-open");
     overlay.classList.add("is-open");
     toggle.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
+    setBackgroundInert(true);
     closeBtn.focus();
   }
   function closeDrawer(returnFocus) {
@@ -110,6 +120,7 @@
     overlay.classList.remove("is-open");
     toggle.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
+    setBackgroundInert(false);
     if (returnFocus) { toggle.focus(); }
   }
   function focusables() {
@@ -121,7 +132,7 @@
   if (toggle && nav) {
     toggle.addEventListener("click", function () { if (isOpen()) { closeDrawer(true); } else { openDrawer(); } });
     closeBtn.addEventListener("click", function () { closeDrawer(true); });
-    overlay.addEventListener("click", function () { closeDrawer(false); });
+    overlay.addEventListener("click", function () { closeDrawer(true); });
     nav.addEventListener("click", function (e) {
       var a = e.target.closest("a");
       if (a && isOpen()) { closeDrawer(false); }
@@ -140,7 +151,10 @@
 
   $$(".submenu-toggle").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      btn.setAttribute("aria-expanded", String(btn.getAttribute("aria-expanded") !== "true"));
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      /* reopening after Escape: drop the dismissal so the list really shows */
+      if (open) { btn.closest(".has-submenu").classList.remove("is-dismissed"); }
     });
   });
   $$(".has-submenu").forEach(function (li) {

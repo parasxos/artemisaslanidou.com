@@ -154,7 +154,7 @@ window.ARTEMIS_I18N = {
     "privacy.p1": "Ce site ne dépose aucun cookie et n’utilise ni suivi ni statistiques. Votre choix de langue est conservé uniquement sur votre appareil.",
     "privacy.p2": "Les réservations en ligne sont gérées par Treatwell selon sa propre politique de confidentialité.",
     "privacy.link": "Lire la politique de confidentialité de Treatwell",
-    "privacy.url": "https://www.treatwell.be/fr/info/privacy-policy/",
+    "privacy.url": "https://www.treatwell.be/fr/info/politique-de-confidentialite/",
     "privacy.p3": "Pour toute question, écrivez à",
 
     "t.banner": "La cabine de soin, avec une table de massage et un fauteuil rose poudré",

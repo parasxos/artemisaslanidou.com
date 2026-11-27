@@ -9,6 +9,7 @@ Do not invent facts, years, prices, awards or quotes beyond this file.
 - Her current logo (Instagram, email signature): pink, script "Artemis ESTHÉTIQUE". Signature pink #F2547D.
 - Languages: English, French, Greek.
 - Established 2003 (shown as "Est. 2003" / "Depuis 2003" under the logo; per Michalis, 27 Nov 2026).
+- Legal name Artemisia Aslanidou, enterprise and VAT number BE 0720.805.614 (from her business mail in her Gmail, read 27 Nov 2026). Shown in the footer and the JSON-LD.
 
 ## Contact and place
 - Avenue de Cortenbergh 89, 1000 Bruxelles, European Quarter, a few steps from Schuman metro.
@@ -21,6 +22,8 @@ Do not invent facts, years, prices, awards or quotes beyond this file.
 
 ## Booking (every Book button)
 - https://book.artemisaslanidou.com/  (her own booking page; never link treatwell.be directly)
+- That address forwards to Treatwell's booking widget for her salon (0% commission), so Treatwell processes online bookings and prepayments, as the privacy section says.
+- Gift cards: ordered by WhatsApp message to her number, as in the December campaign plan (ads' button opens WhatsApp).
 
 ## Reputation (exact figures)
 - 5.0 out of 5 from 899 verified reviews on Treatwell.
