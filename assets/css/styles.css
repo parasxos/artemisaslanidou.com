@@ -397,7 +397,6 @@ address {
   text-decoration: none;
   /* 18.7px bold counts as large text, which is what lets white pass AA on the #b0857c rose */
   font: 700 18.7px/30px var(--font-body);
-  white-space: nowrap;
 }
 .header-contact a:hover {
   text-decoration: underline;
@@ -552,26 +551,8 @@ address {
   outline-offset: -2px;
 }
 
-/*
-  The language switch has three buttons, 40px more than two, so the pin line (Brussels, BE) steps aside earlier:
-  below 1310px, and below 1425px in Greek, whose pin line is longer. Between the drawer (921px) and 990px the
-  phone number and the three buttons only fit side by side without the phone icon.
-*/
-@media (max-width: 1310px) {
+@media (max-width: 1240px) {
   .header-contact .loc {
-    display: none;
-  }
-}
-@media (max-width: 1425px) {
-  html:lang(el) .header-contact .loc {
-    display: none;
-  }
-}
-@media (min-width: 922px) and (max-width: 989px) {
-  .header-contact {
-    gap: 16px;
-  }
-  .header-contact .icon-phone {
     display: none;
   }
 }
@@ -858,9 +839,6 @@ address {
   font-size: 34px;
   line-height: 62px;
   letter-spacing: 0;
-}
-html:lang(el) .stat__fig--sm {
-  font-size: 28px;
 }
 .stat__stars {
   display: flex;
@@ -1497,7 +1475,7 @@ html.aos-on [data-aos]:focus-within {
   .header-social {
     display: none;
   }
-  /* phone header: only the EN/FR/EL switch stays, left of the menu button */
+  /* phone header: only the EN/FR switch stays, left of the menu button */
   .header-contact {
     margin-right: 50px;
   }
@@ -1817,70 +1795,6 @@ html.aos-on [data-aos]:focus-within {
     font: 700 18.7px/1 var(--font-body);
     letter-spacing: 2px;
     text-transform: uppercase;
-  }
-}
-
-/* Three language buttons beside the logo and the menu button on the narrowest phones */
-@media (max-width: 364px) {
-  .header-contact {
-    margin-right: 46px;
-  }
-  .header-contact .lang-switch button {
-    min-width: 40px;
-    padding: 0 4px;
-  }
-}
-@media (max-width: 344px) {
-  .header-contact {
-    margin-right: 44px;
-  }
-  .header-contact .lang-switch button {
-    min-width: 36px;
-    letter-spacing: 1px;
-  }
-  .logo__img {
-    height: 41px;
-  }
-  .logo__est {
-    transform: translateX(-7.4px);
-  }
-}
-
-/* ---------- Greek ----------
-   Italiana and Lato ship Latin letters only, so Greek letters come from the system fonts.
-   Headings use the regular weight: the 600 and 700 set for Italiana's single thin weight turn a fallback serif
-   heavy beside the Latin names (laser, Phytomer) in the same line. Times comes before the generic serif so the
-   fallback is a light upright serif on every device. */
-html:lang(el) {
-  --font-display: "vanitas", "Italiana", "Times New Roman", Times, serif;
-}
-html:lang(el) :is(h1, h2, h3, h4, .menu-item__name) {
-  font-weight: 400;
-}
-/* Greek lines run longer than English or French: balance the centred intro and the stat labels so no word stands alone */
-html:lang(el) :is(.section__head p, .stat__label) {
-  text-wrap: balance;
-}
-/* Greek capitals run about 20% wider than French ones, so the one-row menu compacts earlier and one step further */
-@media (min-width: 922px) and (max-width: 1200px) {
-  html:lang(el) .menu > li > a {
-    padding: 0 12px;
-    font-size: 17.4px;
-  }
-  html:lang(el) .has-submenu > a {
-    padding-right: 22px;
-  }
-  html:lang(el) .submenu-toggle {
-    margin-left: -14px;
-  }
-}
-@media (min-width: 922px) and (max-width: 1000px) {
-  html:lang(el) .menu > li > a {
-    padding: 0 9px;
-    font-size: 15.6px;
-  }
-  html:lang(el) .has-submenu > a {
-    padding-right: 19px;
   }
 }
 

@@ -1,7 +1,7 @@
 /*
   Artemis Aslanidou Esthétique: behaviour.
   Plain JavaScript, no libraries, no tracking, no cookies. The only storage is the language choice in localStorage.
-  1. Language: English, French or Greek, chosen from ?lang=, then localStorage, then navigator.language
+  1. Language: English or French, chosen from ?lang=, then localStorage, then navigator.language
   2. Mobile drawer and submenu
   3. Scroll reveal that reproduces AOS (offset 120px, ease, once), driven by an IntersectionObserver
   4. Small touches: today's row in the hours table, the year
@@ -12,8 +12,7 @@
   var root = document.documentElement;
   var KEY = "artemis-lang";
   var NB = " ";
-  var LANGS = ["en", "fr", "el"];
-  var DICT = window.ARTEMIS_I18N || {};
+  var FR = (window.ARTEMIS_I18N && window.ARTEMIS_I18N.fr) || {};
   var originals = new WeakMap();
 
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
@@ -23,25 +22,21 @@
     if (!o) { o = {}; originals.set(el, o); }
     return o;
   }
-  /* the copy for a key in a language; English has no dictionary, its copy is the HTML itself */
-  function tr(lang, key) {
-    var v = (DICT[lang] || {})[key];
+  function fr(key) {
+    var v = FR[key];
     return typeof v === "string" ? v.replace(/~/g, NB) : undefined;
   }
-  function known(lang) { return LANGS.indexOf(lang) !== -1; }
 
   /* ---------- 1. Language ---------- */
-  var TO = { en: " to ", fr: " à ", el: " έως " };
-  var UNIT = { en: " min", fr: " min", el: NB + "λεπτά" };
-  function amount(n, lang) { return lang === "fr" || lang === "el" ? n + NB + "€" : "€" + n; }
+  function amount(n, lang) { return lang === "fr" ? n + NB + "€" : "€" + n; }
   function minutes(range, lang) {
     var parts = range.split("-");
-    return (parts.length > 1 ? parts[0] + TO[lang] + parts[1] : parts[0]) + UNIT[lang];
+    return (parts.length > 1 ? parts[0] + (lang === "fr" ? " à " : " to ") + parts[1] : parts[0]) + " min";
   }
   function clock(range, lang) {
     var p = range.split("-");
     if (lang === "fr") { return p[0].replace(":", "h") + " à " + p[1].replace(":", "h"); }
-    return p[0] + TO[lang] + p[1];
+    return p[0] + " to " + p[1];
   }
 
   function applyLang(lang) {
@@ -50,13 +45,13 @@
     $$("[data-i18n]").forEach(function (el) {
       var o = saved(el);
       if (o.text === undefined) { o.text = el.textContent; }
-      var v = tr(lang, el.getAttribute("data-i18n"));
+      var v = lang === "fr" ? fr(el.getAttribute("data-i18n")) : undefined;
       el.textContent = v !== undefined ? v : o.text;
     });
     $$("[data-i18n-html]").forEach(function (el) {
       var o = saved(el);
       if (o.html === undefined) { o.html = el.innerHTML; }
-      var v = tr(lang, el.getAttribute("data-i18n-html"));
+      var v = lang === "fr" ? fr(el.getAttribute("data-i18n-html")) : undefined;
       el.innerHTML = v !== undefined ? v : o.html;
     });
     $$("[data-i18n-attr]").forEach(function (el) {
@@ -66,7 +61,7 @@
         var i = pair.indexOf(":");
         var attr = pair.slice(0, i), key = pair.slice(i + 1);
         if (o.attrs[attr] === undefined) { o.attrs[attr] = el.getAttribute(attr); }
-        var v = tr(lang, key);
+        var v = lang === "fr" ? fr(key) : undefined;
         el.setAttribute(attr, v !== undefined ? v : o.attrs[attr]);
       });
     });
@@ -81,10 +76,10 @@
     try { localStorage.setItem(KEY, lang); } catch (e) { /* private mode: the choice just is not kept */ }
   }
 
-  var startLang = known(root.lang) ? root.lang : "en";
+  var startLang = root.lang === "fr" ? "fr" : "en";
   try {
     var q = new URLSearchParams(location.search).get("lang");
-    if (known(q)) { remember(q); }
+    if (q === "fr" || q === "en") { remember(q); }
   } catch (e) { /* no URLSearchParams */ }
 
   applyLang(startLang);

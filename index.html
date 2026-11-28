@@ -24,18 +24,17 @@
 <link rel="preload" href="assets/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lato-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/italiana-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=7">
+<link rel="stylesheet" href="assets/css/styles.css?v=8">
 <script>
-/* Language before first paint: ?lang=en|fr|el, then the saved choice, then French or Greek if the browser is, else English. */
+/* Language before first paint: ?lang=fr|en, then the saved choice, then French if the browser is French. */
 (function () {
   var d = document.documentElement, l = "en";
-  var q = null, s = null, n = (navigator.language || "").toLowerCase();
-  var ok = function (v) { return v === "en" || v === "fr" || v === "el"; };
+  var q = null, s = null;
   try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
   try { s = localStorage.getItem("artemis-lang"); } catch (e) {}
-  l = ok(q) ? q : ok(s) ? s : n.indexOf("fr") === 0 ? "fr" : n.indexOf("el") === 0 ? "el" : "en";
+  l = q === "fr" || q === "en" ? q : s === "fr" || s === "en" ? s : (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
   d.lang = l;
-  if (l !== "en") { d.className += " i18n-wait"; setTimeout(function () { d.classList.remove("i18n-wait"); }, 2500); }
+  if (l === "fr") { d.className += " i18n-wait"; setTimeout(function () { d.classList.remove("i18n-wait"); }, 2500); }
   /* Scroll reveal: hide [data-aos] from the first paint so what is already on screen animates in on load.
      site.js takes over, and if it never runs the content comes back after 3.5s. */
   try {
@@ -126,7 +125,6 @@
         <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:aria.lang">
           <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
           <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
-          <button type="button" data-lang="el" lang="el" aria-label="Ελληνικά" aria-pressed="false">EL</button>
         </div>
       </div>
     </div>
@@ -160,7 +158,6 @@
           <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:aria.lang">
             <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
             <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
-            <button type="button" data-lang="el" lang="el" aria-label="Ελληνικά" aria-pressed="false">EL</button>
           </div>
           <div class="row">
             <a href="tel:+32460951630" aria-label="Call +32 460 95 16 30" data-i18n-attr="aria-label:aria.call"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
@@ -361,19 +358,16 @@
         <figure class="review" data-aos="fade" data-aos-delay="50">
           <blockquote lang="en"><p>Always caring a lot for her clients... she adapts whatever the treatment to you, it is a 100% personalised treatment.</p></blockquote>
           <p class="review__tr" lang="fr" data-only="fr" hidden><span class="tag" data-i18n="rev.trlabel">Translation</span>Toujours très attentionnée envers ses clients... elle adapte le soin, quel qu’il soit, à chacun, c’est un soin 100 % personnalisé.</p>
-          <p class="review__tr" lang="el" data-only="el" hidden><span class="tag" data-i18n="rev.trlabel">Translation</span>Νοιάζεται πάντα πολύ για τους πελάτες της... προσαρμόζει κάθε περιποίηση στον καθένα, είναι μια 100% εξατομικευμένη περιποίηση.</p>
           <figcaption><strong>Sara</strong><span data-i18n="rev.src">Treatwell review</span></figcaption>
         </figure>
         <figure class="review" data-aos="fade" data-aos-delay="100">
           <blockquote lang="fr"><p>Merci beaucoup, c’était nickel.</p></blockquote>
           <p class="review__tr" lang="en" data-only="en"><span class="tag" data-i18n="rev.trlabel">Translation</span>Thank you very much, it was perfect.</p>
-          <p class="review__tr" lang="el" data-only="el" hidden><span class="tag" data-i18n="rev.trlabel">Translation</span>Ευχαριστώ πολύ, ήταν τέλεια.</p>
           <figcaption><strong>Maéva</strong><span data-i18n="rev.src">Treatwell review</span></figcaption>
         </figure>
         <figure class="review" data-aos="fade" data-aos-delay="150">
           <blockquote lang="en"><p>Artemis is great! Thank you very much! See you again soon.</p></blockquote>
           <p class="review__tr" lang="fr" data-only="fr" hidden><span class="tag" data-i18n="rev.trlabel">Translation</span>Artemis est géniale ! Merci beaucoup ! À très bientôt.</p>
-          <p class="review__tr" lang="el" data-only="el" hidden><span class="tag" data-i18n="rev.trlabel">Translation</span>Η Artemis είναι υπέροχη! Ευχαριστώ πολύ! Τα ξαναλέμε σύντομα.</p>
           <figcaption><strong>Modesta</strong><span data-i18n="rev.src">Treatwell review</span></figcaption>
         </figure>
       </div>
@@ -506,7 +500,7 @@
   <a href="https://wa.me/32460951630" target="_blank" rel="noopener" aria-label="WhatsApp, opens in a new tab" data-i18n-attr="aria-label:aria.wa"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg></a>
 </div>
 
-<script src="assets/js/i18n.js?v=8"></script>
-<script src="assets/js/site.js?v=4"></script>
+<script src="assets/js/i18n.js?v=9"></script>
+<script src="assets/js/site.js?v=5"></script>
 </body>
 </html>
